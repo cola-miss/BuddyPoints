@@ -38,7 +38,7 @@ Windows 桌面小工具：每天在设定时间自动打开 WorkBuddy 的「Budd
 
 ## 下载使用
 
-到 [Releases](https://github.com/cola-miss/WxPoints/releases) 下载打包好的压缩包，解压后双击 `WxPoints.exe` 即可。
+到 [Releases](https://github.com/cola-miss/BuddyPoints/releases) 下载打包好的压缩包，解压后双击 `WxPoints.exe` 即可。
 
 详细的操作说明见 [使用说明.txt](使用说明.txt)。
 
@@ -92,6 +92,10 @@ WxPoints/
 
 **Q：杀毒软件报毒？**
 程序由 PyInstaller 打包，部分杀软可能误报。可以从源码运行，或自行放行。
+
+## 致谢
+
+本项目改编自 [superfur/wx-timer](https://github.com/superfur/wx-timer)（微信定时发送 WxTimer，MIT 协议），沿用了它的界面框架、定时调度与本地存储等代码结构，并在其上实现了 WorkBuddy「Buddy 加油站」的截图、离线 OCR 与自动领取逻辑。原项目采用 MIT 协议，其版权声明与许可文本一并保留在 [LICENSE](LICENSE) 中。
 
 ## 免责声明
 
