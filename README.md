@@ -1,4 +1,4 @@
-# WorkBuddy 每日积分助手（WxPoints）
+# WorkBuddy 每日积分助手（BuddyPoints）
 
 Windows 桌面小工具：每天在设定时间自动打开 WorkBuddy 的「Buddy 加油站」领取每日积分；当天如果已经领过，会自动跳过，不会重复点击。
 
@@ -6,13 +6,15 @@ Windows 桌面小工具：每天在设定时间自动打开 WorkBuddy 的「Budd
 
 > 本项目仅用于个人学习与 Windows 桌面自动化技术交流，与 WorkBuddy 官方无关。详见文末[免责声明](#免责声明)。
 
+> **关于改名**：v1.3.2 起项目由 `WxPoints` 更名为 `BuddyPoints`，旧仓库地址会自动跳转。旧版本留在 `%APPDATA%\WxPoints\settings.json` 的设置会在首次启动新版时自动复制到 `%APPDATA%\BuddyPoints`。
+
 ## 功能
 
 - **每天定时领取**：设置每天的时间（如 `09:00`），到点自动执行；每天只执行一次，已领取自动跳过
 - **立即领取一次**：手动触发，马上试一试
 - **干跑测试（不点击）**：只截图 + OCR，把窗口位置、头像坐标和识别到的文字写入运行记录，不移动鼠标，用来验证识别准不准
 - **检测窗口**：一秒确认程序能否认出 WorkBuddy 窗口
-- **运行记录**：界面实时日志 + 磁盘日志（`%APPDATA%\WxPoints\app.log`），支持一键清空
+- **运行记录**：界面实时日志 + 磁盘日志（`%APPDATA%\BuddyPoints\app.log`），支持一键清空
 - **系统托盘 / 开机自启**：关窗口只是收到托盘，后台继续运行
 - **时钟校准**：通过 SNTP 对齐标准时间，保证到点执行
 - **窗口可自由缩放、最大化**（DPI 感知，布局自适应）
@@ -38,7 +40,7 @@ Windows 桌面小工具：每天在设定时间自动打开 WorkBuddy 的「Budd
 
 ## 下载使用
 
-到 [Releases](https://github.com/cola-miss/BuddyPoints/releases) 下载打包好的压缩包，解压后双击 `WxPoints.exe` 即可。
+到 [Releases](https://github.com/cola-miss/BuddyPoints/releases) 下载打包好的压缩包，解压后双击 `BuddyPoints.exe` 即可。
 
 详细的操作说明见 [使用说明.txt](使用说明.txt)。
 
@@ -53,16 +55,16 @@ python main.py
 
 ```powershell
 pip install pyinstaller
-pyinstaller WxPoints.spec
-# 生成物在 dist\WxPoints\
+pyinstaller BuddyPoints.spec
+# 生成物在 dist\BuddyPoints\
 ```
 
 ## 项目结构
 
 ```
-WxPoints/
+BuddyPoints/
 ├── main.py              入口
-├── wxpoints/
+├── buddypoints/
 │   ├── app.py           主界面（tkinter）+ 托盘 + 开机自启
 │   ├── buddy.py         窗口定位、OCR、点击流程
 │   ├── engine.py        每日定时调度
@@ -70,7 +72,7 @@ WxPoints/
 │   ├── runner.py        领取任务执行
 │   ├── store.py         设置与日志存储
 │   └── icon.py          托盘图标
-├── WxPoints.spec        PyInstaller 打包配置
+├── BuddyPoints.spec        PyInstaller 打包配置
 ├── requirements.txt     依赖
 ├── icon.ico / icon.png  图标
 └── 使用说明.txt         使用说明
@@ -85,7 +87,7 @@ WxPoints/
 锁屏时系统不允许截图和模拟点击，请保持桌面会话未锁定（可以关闭显示器）。
 
 **Q：换了分辨率 / 缩放后定位不准？**
-先用「干跑测试」查看识别出的坐标，再到 `%APPDATA%\WxPoints\settings.json` 里微调这两个值（物理像素）：
+先用「干跑测试」查看识别出的坐标，再到 `%APPDATA%\BuddyPoints\settings.json` 里微调这两个值（物理像素）：
 
 - `avatar_dx`：头像中心距窗口左边缘
 - `avatar_dy_from_bottom`：头像中心距窗口底边缘

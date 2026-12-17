@@ -15,16 +15,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import clock
+from . import APP_ID, clock
 from .store import Store
 
 DEBUG_LOG = "worker-debug.log"
 
 
 def _debug(message: str, directory: Path | None = None) -> None:
-    """把关键信息写到 %APPDATA%\\WxPoints，出问题时能直接看到原因。"""
+    """把关键信息写到 %APPDATA%\\BuddyPoints，出问题时能直接看到原因。"""
     try:
-        base = directory or (Path(os.environ.get("APPDATA", Path.home())) / "WxPoints")
+        base = directory or (Path(os.environ.get("APPDATA", Path.home())) / APP_ID)
         base.mkdir(parents=True, exist_ok=True)
         target = base / DEBUG_LOG
         if target.exists() and target.stat().st_size > 200_000:
@@ -79,7 +79,7 @@ def _subprocess_fallback(store: Store, dry_run: bool, timeout: float, directory:
     if getattr(sys, "frozen", False):
         cmd = [sys.executable, "--worker"]
     else:
-        cmd = [sys.executable, "-m", "wxpoints.buddy", "--worker"]
+        cmd = [sys.executable, "-m", "buddypoints.buddy", "--worker"]
     payload = json.dumps({"dry_run": dry_run, "settings": store.all()}, ensure_ascii=False)
     for label, env in [("clean-env", _clean_env())] + (
         [("inherit-env", None)] if getattr(sys, "frozen", False) else []

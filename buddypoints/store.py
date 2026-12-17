@@ -1,4 +1,4 @@
-"""本地设置存储（%APPDATA%\\WxPoints\\settings.json）。
+"""本地设置存储（%APPDATA%\\BuddyPoints\\settings.json）。
 
 设置项很少：领取时间、开关、上次领取日期、以及定位校准参数。
 每次修改立即落盘，线程安全。
@@ -8,17 +8,35 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import threading
 from pathlib import Path
 
 from . import APP_ID
 
+LEGACY_APP_ID = "WxPoints"
+
 
 def data_dir() -> Path:
-    override = os.environ.get("WXPOINTS_DATA_DIR")
-    base = Path(override) if override else Path(os.environ.get("APPDATA", Path.home())) / APP_ID
+    override = os.environ.get("BUDDYPOINTS_DATA_DIR") or os.environ.get("WXPOINTS_DATA_DIR")
+    appdata = Path(os.environ.get("APPDATA", Path.home()))
+    base = Path(override) if override else appdata / APP_ID
     base.mkdir(parents=True, exist_ok=True)
+    if not override:
+        _migrate_legacy(appdata / LEGACY_APP_ID, base)
     return base
+
+
+def _migrate_legacy(old: Path, new: Path) -> None:
+    """旧版本（WxPoints）的设置目录搬到新名字后，首次启动时把 settings.json 复制过来。"""
+    if not old.is_dir() or (new / "settings.json").exists():
+        return
+    legacy = old / "settings.json"
+    if legacy.exists():
+        try:
+            shutil.copy2(legacy, new / "settings.json")
+        except OSError:
+            pass
 
 
 # 头像与卡片的定位参数说明见 buddy.py。默认值来自 2560×1600 / 200% 缩放的实测截图，
